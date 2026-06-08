@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hermes — Messenger of the Gods</title>
+  <meta name="description" content="Hermes: your divine AI companion, swift as the messenger of the gods. Ask anything, receive wisdom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="hermes-brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Caduceus simplified -->
+              <line x1="20" y1="4" x2="20" y2="36" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Wings -->
+              <path d="M20 8 C14 5 8 7 8 11 C8 15 14 14 20 12" stroke="url(#gold)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M20 8 C26 5 32 7 32 11 C32 15 26 14 20 12" stroke="url(#gold)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Serpent 1 -->
+              <path d="M20 12 C15 15 25 19 20 22 C15 25 25 29 20 32" stroke="#c89b3c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Serpent 2 -->
+              <path d="M20 12 C25 15 15 19 20 22 C25 25 15 29 20 32" stroke="#e0b86a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f0d080"/>
+                  <stop offset="100%" stop-color="#c89b3c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">Hermes</span>
+        </div>
+        <button class="btn-icon" id="btn-new-chat" title="New conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search conversations…" id="search-input" />
+      </div>
+
+      <div class="sidebar-section-label">Recent</div>
+      <nav class="conversation-list" id="conversation-list">
+        <!-- Injected by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-footer-btn" id="btn-settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          <span>Settings</span>
+        </button>
+        <div class="sidebar-avatar">
+          <div class="avatar-ring">
+            <div class="avatar-inner">H</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area" id="chat-area">
+
+      <!-- Top bar -->
+      <header class="chat-topbar">
+        <button class="btn-icon" id="btn-toggle-sidebar" title="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-title" id="topbar-title">New Conversation</div>
+        <div class="topbar-actions">
+          <button class="btn-icon" id="btn-clear" title="Clear conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages-container" id="messages-container">
+        <!-- Welcome screen shown when no messages -->
+        <div class="welcome-screen" id="welcome-screen">
+          <div class="welcome-caduceus">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="40" y1="6" x2="40" y2="74" stroke="url(#wg)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 14 C26 8 12 12 12 20 C12 28 26 26 40 22" stroke="url(#wg)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M40 14 C54 8 68 12 68 20 C68 28 54 26 40 22" stroke="url(#wg)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M40 22 C28 27 52 35 40 43 C28 51 52 59 40 66" stroke="#c89b3c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M40 22 C52 27 28 35 40 43 C52 51 28 59 40 66" stroke="#e0b86a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f5e090"/>
+                  <stop offset="100%" stop-color="#c89b3c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="welcome-title">Hermes</h1>
+          <p class="welcome-subtitle">Messenger of the Gods — at your service</p>
+          <div class="welcome-suggestions">
+            <button class="suggestion-chip" data-text="Tell me something fascinating about Greek mythology.">
+              <span class="chip-icon">⚡</span>Tell me about Greek mythology
+            </button>
+            <button class="suggestion-chip" data-text="Help me brainstorm creative ideas for a new project.">
+              <span class="chip-icon">✨</span>Brainstorm ideas
+            </button>
+            <button class="suggestion-chip" data-text="Explain a complex topic in simple terms.">
+              <span class="chip-icon">🔮</span>Explain a complex topic
+            </button>
+            <button class="suggestion-chip" data-text="Write a short story in a dramatic, epic style.">
+              <span class="chip-icon">📜</span>Write an epic story
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat messages injected here -->
+        <div class="messages-list" id="messages-list"></div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="chat-input"
+            placeholder="Send a message to Hermes…"
+            rows="1"
+            maxlength="8000"
+          ></textarea>
+          <div class="input-actions">
+            <span class="char-count" id="char-count"></span>
+            <button class="btn-send" id="btn-send" disabled title="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="input-disclaimer">Hermes can make mistakes. Consider verifying important information.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Settings">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="btn-icon" id="btn-close-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3>Persona</h3>
+          <label class="settings-label">Hermes System Prompt</label>
+          <textarea class="settings-textarea" id="system-prompt-input" rows="6">You are Hermes, the divine messenger of the gods. You are swift, eloquent, and wise. You speak with clarity and a touch of ancient grace — helpful, insightful, and occasionally witty. You assist the user with any task, drawing upon boundless knowledge while maintaining the dignified bearing of an Olympian.</textarea>
+        </div>
+        <div class="settings-section">
+          <h3>Appearance</h3>
+          <div class="settings-row">
+            <label class="settings-label">Accent Color</label>
+            <div class="color-swatches" id="color-swatches">
+              <button class="swatch active" data-color="gold" title="Gold"></button>
+              <button class="swatch" data-color="azure" title="Azure"></button>
+              <button class="swatch" data-color="emerald" title="Emerald"></button>
+              <button class="swatch" data-color="rose" title="Rose"></button>
+              <button class="swatch" data-color="violet" title="Violet"></button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <label class="settings-label">Font Size</label>
+            <div class="font-size-controls">
+              <button class="btn-secondary" id="font-sm">S</button>
+              <button class="btn-secondary active" id="font-md">M</button>
+              <button class="btn-secondary" id="font-lg">L</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>AI Backend</h3>
+          <label class="settings-label">API Endpoint</label>
+          <input class="settings-input" id="api-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+          <label class="settings-label" style="margin-top:12px">API Key</label>
+          <input class="settings-input" id="api-key" type="password" placeholder="sk-…" />
+          <label class="settings-label" style="margin-top:12px">Model</label>
+          <input class="settings-input" id="model-name" type="text" placeholder="gpt-4o" value="gpt-4o" />
+          <p class="settings-hint">Leave blank to use Hermes' built-in responses (demo mode).</p>
+        </div>
+        <div class="settings-section">
+          <h3>Data</h3>
+          <div class="settings-row">
+            <button class="btn-danger" id="btn-clear-all">Clear All Conversations</button>
+            <button class="btn-secondary" id="btn-export">Export Chat</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
