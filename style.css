@@ -142,6 +142,22 @@ body {
   transform: translateX(-100%);
 }
 
+#btn-close-sidebar {
+  display: none;
+}
+
+/* Sidebar Backdrop for Mobile Drawer */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 15, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
 .sidebar-header {
   display: flex;
   align-items: center;
@@ -892,6 +908,20 @@ body {
     position: absolute;
     z-index: 50;
     height: 100%;
+    width: 280px;
+    max-width: 85vw;
+  }
+  .sidebar.collapsed {
+    width: 280px;
+    max-width: 85vw;
+    transform: translateX(-100%);
+  }
+  #btn-close-sidebar {
+    display: flex;
+  }
+  .sidebar:not(.collapsed) + .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
   }
   .welcome-suggestions { grid-template-columns: 1fr; }
   .message-row { padding: 6px 12px; }

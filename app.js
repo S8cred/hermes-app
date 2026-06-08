@@ -111,6 +111,9 @@ function setActiveConvo(id) {
   renderMessages();
   const convo = getActiveConvo();
   document.getElementById('topbar-title').textContent = convo ? convo.title : 'New Conversation';
+  if (window.innerWidth <= 680) {
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
 }
 
 function deleteConversation(id) {
@@ -671,12 +674,26 @@ function wireEvents() {
     renderSidebarList();
     renderMessages();
     document.getElementById('topbar-title').textContent = 'New Conversation';
-    input.focus();
+    if (window.innerWidth <= 680) {
+      document.getElementById('sidebar').classList.add('collapsed');
+    } else {
+      input.focus();
+    }
   });
 
   // Toggle sidebar
   document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
     document.getElementById('sidebar').classList.toggle('collapsed');
+  });
+
+  // Close sidebar
+  document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.add('collapsed');
+  });
+
+  // Sidebar backdrop click (close sidebar when clicking outside on mobile)
+  document.getElementById('sidebar-backdrop').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.add('collapsed');
   });
 
   // Clear current chat
@@ -771,8 +788,15 @@ function init() {
   renderSidebarList();
   renderMessages();
 
+  // Collapse sidebar by default on mobile viewports
+  if (window.innerWidth <= 680) {
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
+
   // Focus input
-  setTimeout(() => document.getElementById('chat-input').focus(), 100);
+  if (window.innerWidth > 680) {
+    setTimeout(() => document.getElementById('chat-input').focus(), 100);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
